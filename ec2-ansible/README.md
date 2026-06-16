@@ -102,3 +102,13 @@ ansible-playbook -i ./inventories/inventory.ini ./playbooks/setup.yaml
 ```sh
 ansible-playbook -i ./inventories/inventory.ini ./playbooks/setup.yaml -e install_tailscale=true -e tailscale_auth_key="$(cat ./env/.env)"
 ```
+
+## Cleanup
+
+- Disable `Termination protection` of the instance
+
+- Destroy resources
+
+```sh
+terraform destroy --auto-approve
+```

@@ -18,6 +18,7 @@
   ansible.builtin.command: >-
     tailscale up --authkey={{ tailscale_auth_key }} --accept-routes --ssh --force-reauth
   # Since the auth key is included in this task's output, we do not want to log output
+  # Change to false to show logs sensible data
   # no_log: true
   changed_when: true
   register: tailscale_start

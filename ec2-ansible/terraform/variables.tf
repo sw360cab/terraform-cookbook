@@ -23,12 +23,13 @@ variable "instance_type" {
 
 variable "key_pair" {
   type        = string
-  description = "Key Pair to be used."
+  description = "Key Pair name to be used (without .pem extensions)."
 }
 
 variable "vpc_id" {
   type        = string
-  description = "VPC where the instance is launched. Public subnets are discovered automatically (route tables with a 0.0.0.0/0 route to an internet gateway)."
+  # public subnets are discovered automatically (route tables with a 0.0.0.0/0 route to an internet gateway)"
+  description = "VPC where the instance is launched."
 }
 
 variable "vpc_sg_ids" {
