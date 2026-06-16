@@ -1,0 +1,41 @@
+- name: Register tailscale installation status
+  stat:
+    path: /usr/bin/tailscale
+  register: tailscale_installed
+
+- name: Execute install-tailscale.sh
+  become: true
+  shell: curl -fsSL https://tailscale.com/install.sh | sh
+  when: tailscale_installed.stat.exists == False
+
+- name: Fetch Tailscale status
+  ansible.builtin.command: tailscale status --json
+  changed_when: false
+  register: tailscale_status
+
+- name: Bring Tailscale Up
+  become: true
+  ansible.builtin.command: >-
+    tailscale up --authkey={{ tailscale_auth_key }} --accept-routes --ssh --force-reauth
+  # Since the auth key is included in this task's output, we do not want to log output
+  # no_log: true
+  changed_when: true
+  register: tailscale_start
+
+# Verify the tailnet SSH path from the control machine
+# (this host is reached by its Tailscale machine name, inventory_hostname).
+# Executing `hostname` command instead of interactive ssh TUI
+- name: Verify Tailscale SSH from the control machine
+  delegate_to: localhost
+  become: false
+  ansible.builtin.command: "tailscale ssh devops@{{ inventory_hostname }} hostname"
+  register: ts_ssh
+  changed_when: false
+  retries: 6
+  delay: 5
+  until: ts_ssh.rc == 0
+
+- name: Show Tailscale SSH result
+  delegate_to: localhost
+  ansible.builtin.debug:
+    msg: "tailscale ssh devops@{{ inventory_hostname }} -> {{ ts_ssh.stdout }}"

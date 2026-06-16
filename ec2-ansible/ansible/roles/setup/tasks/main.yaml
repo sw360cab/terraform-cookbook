@@ -1,0 +1,26 @@
+- name: Setup hostnames
+  become: true
+  hostname:
+    name: "{{ inventory_hostname }}"
+
+- name: Install required packages
+  become: true
+  apt:
+    pkg:
+      - make
+      - build-essential
+      - python3
+      - python3-pip
+      - python3-netaddr
+      - git
+      - jq
+      - curl
+      - tree
+      - ca-certificates
+    state: latest
+    update_cache: true
+
+- include_tasks: ssh.yaml
+- include_tasks: docker.yaml
+- include_tasks: tailscale.yaml
+  when: install_tailscale | bool
