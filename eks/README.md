@@ -14,7 +14,7 @@ For a detailed view of how these pieces fit together, see
 
 ## Prerequisite: admin IAM user
 
-This stack does **not** create the administrator user. Before running it you must already have an IAM user in AWS (its name is passed via the `eks_cluster_admin_user` variable) that:
+This stack does **not** create the administrator user. Before running it, you must already have an IAM user in AWS (its name is passed via the `eks_cluster_admin_user` variable) that:
 
 - has **programmatic access** enabled (an access key / secret used to run
   Terraform), and
@@ -33,9 +33,7 @@ To provision everything in this stack the user needs permissions across the serv
   create and attach the cluster and node group roles
 - `AmazonEC2FullAccess` — launch templates, security groups, instances
 
-> **Easiest option:** if scoping these down is not a concern for your
-> environment, simply attach **`AdministratorAccess`** to the user. It covers
-> all of the above.
+> **Easiest option:** if scoping these down is not a concern for the current environment, simply attach **`AdministratorAccess`** to the user. It covers all of the above.
 
 ## Inputs / Outputs
 
@@ -99,9 +97,7 @@ To store state remotely on S3 instead (recommended for shared/team use):
    terraform apply
    ```
 
-> If you switch an already-initialized stack from local to S3, Terraform will
-> offer to migrate the existing local state to the bucket during `init` — answer
-> `yes`.
+> If switching an already-initialized stack from local to S3, Terraform will offer to migrate the existing local state to the bucket during `init` — answer `yes`.
 
 ## Cleanup
 

@@ -1,0 +1,8 @@
+.env
+*private*.pem
+
+# Terraform
+terraform.tfstate*
+.terraform.tfstate*
+.terraform.lock.hcl
+.terraform/
