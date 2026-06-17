@@ -3,6 +3,7 @@
 - Generates an AWS EC2 instance with Terraform
 - Outputs an `Ansible inventory` file
 - Allows running Ansible to install specific / basic software
+- (opt.) Create and install a Tailscale device
 
 ## Why Terraform ?
 

@@ -28,7 +28,7 @@ Other useful commands:
 - Terraform automatically recognizes files containing variables values with the following filename convention,terraform.tfvars(.json) / *auto.tfvars(.json)
 - Terraform `modules` can be defined as reusable libraries
 
-## Running
+### Running
 
 - Classic sequence of Terraform commands
 
