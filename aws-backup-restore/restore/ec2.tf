@@ -1,5 +1,3 @@
-# ── AMI ───────────────────────────────────────────────────────────────────────
-
 data "aws_ami" "al2023" {
   most_recent = true
   owners      = ["amazon"]
@@ -14,7 +12,7 @@ data "aws_ami" "al2023" {
   }
 }
 
-# ── Network (auto-discovered) ─────────────────────────────────────────────────
+# --- Network (auto-discovered) ---
 # The instance lands in the default VPC's subnet for the chosen AZ — the same AZ
 # the volume is restored into, so it can attach. The default security group is
 # used (egress is enough for SSM); no inbound is opened.
@@ -38,8 +36,7 @@ data "aws_subnet" "selected" {
   default_for_az    = true
 }
 
-# ── EC2 instance ──────────────────────────────────────────────────────────────
-
+# --- EC2 instance ---
 resource "aws_instance" "restore" {
   ami                  = data.aws_ami.al2023.id
   instance_type        = var.instance_type
@@ -47,17 +44,13 @@ resource "aws_instance" "restore" {
   iam_instance_profile = aws_iam_instance_profile.restore.name
 
   root_block_device {
-    # No volume_size: inherit the AMI's root size (AL2023 is 30 GB; a smaller
-    # value fails with "Volume … smaller than snapshot").
     volume_type           = "gp3"
     delete_on_termination = true
     encrypted             = true
   }
 
-  # Mount the restored (non-root) volume read-only at /mnt/restored. The data
-  # disk is simply the one that is not the root disk — works for both xvd and
-  # NVMe names. mount auto-detects the filesystem; output goes to
-  # /var/log/cloud-init-output.log.
+  # Mounting the restored (non-root).
+  # mount auto-detects the filesystem; output goes to /var/log/cloud-init-output.log.
   user_data = base64encode(<<-USERDATA
     #!/bin/bash
     ROOT=$(lsblk -no PKNAME "$(findmnt -no SOURCE /)")
@@ -77,7 +70,7 @@ resource "aws_instance" "restore" {
   }
 }
 
-# ── Volume attachment ─────────────────────────────────────────────────────────
+# --- Volume attachment ---
 # /dev/xvdf is the requested name; on Nitro it appears as NVMe (user_data handles
 # either). The volume is created by AWS Backup (not a Terraform resource), so we
 # flag it DeleteOnTermination below to avoid orphaning it on destroy.

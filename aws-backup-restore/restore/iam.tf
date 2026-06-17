@@ -1,4 +1,4 @@
-# ── IAM role ──────────────────────────────────────────────────────────────────
+# --- IAM role ---
 # A single role assumed by BOTH AWS Backup (to run the restore job) and EC2 (for
 # the instance's SSM access), carrying the two managed policies each needs.
 
@@ -37,6 +37,6 @@ resource "time_sleep" "wait_for_role" {
 }
 
 resource "aws_iam_instance_profile" "restore" {
-  name = "ebs-restore-instance-profile-2"
+  name = "ebs-restore-instance-profile"
   role = aws_iam_role.restore.name
 }

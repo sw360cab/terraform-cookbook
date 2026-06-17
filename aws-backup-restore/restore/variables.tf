@@ -17,14 +17,14 @@ variable "region" {
   default     = "eu-west-1"
 }
 
-variable "availability_zone" {
-  description = "AZ to restore the EBS volume into. Defaults to the first AZ of the region when left empty."
-  type        = string
-  default     = ""
-}
-
 variable "instance_type" {
   description = "EC2 instance type for the restore worker."
   type        = string
   default     = "t3.micro"
+}
+
+variable "availability_zone" {
+  description = "AZ to restore the EBS volume into. Defaults to the first AZ of the region when left empty."
+  type        = string
+  default     = ""
 }

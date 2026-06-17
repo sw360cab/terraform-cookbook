@@ -1,4 +1,4 @@
-# ── Restore via AWS Backup ────────────────────────────────────────────────────
+# --- Restore via AWS Backup ---
 # EBS recovery points in a custom (non-Default) vault are not directly usable as
 # EC2 snapshots, so the volume is materialised with an AWS Backup restore job:
 # restore.sh calls StartRestoreJob, polls to completion, and writes the new
