@@ -33,13 +33,13 @@ If the `Backup Vault` is `Default` in the `eu-west-1` region, nly `recovery_poin
 ```sh
 cd restore
 terraform init
-terraform apply -var='recovery_point=snap-0abc123...'
+terraform apply --auto-approve -var='recovery_point=snap-0abc123...'
 ```
 
 Othwerise both `backup-vault-name` and `region` must be specified:
 
 ```sh
-terraform destroy \
+terraform apply --auto-approve\
   -var='region=eu-north-1' \
   -var='backup_vault_name=<backup_vault_name>' \
   -var='recovery_point=snap-0abc123...'
