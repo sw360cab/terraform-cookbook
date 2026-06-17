@@ -68,6 +68,14 @@ Ansible then employs that key to install Tailscale on the EC2 instance and join 
 
 - set Tailscale API Key
 
+The Api Key for Tailscale should be generated at
+
+```text
+_Admin Panel_ > _Settings_ > _Keys_ > _API access tokens_
+```
+
+and updated before running terraform plan.
+
 ```sh
 export TF_VAR_tailscale_tailnet=<Tailnet name>
 export TF_VAR_tailscale_api_key=<tailscale-api-key>
