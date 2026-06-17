@@ -1,0 +1,52 @@
+- name: Add a new user named devops
+  become: true
+  user:
+    name: devops
+    shell: /bin/bash
+
+- name: Add devops user to the sudoers
+  become: true
+  copy:
+    dest: /etc/sudoers.d/devops
+    content: "devops  ALL=(ALL)  NOPASSWD: ALL"
+
+- name: Create .ssh directory in home folder
+  become: true
+  file:
+    path: /home/devops/.ssh
+    state: directory
+    owner: devops
+    group: devops
+    mode: '0700'
+
+- name: Add authorized keys
+  become: true
+  ansible.builtin.copy:
+    remote_src: yes
+    src: /home/ubuntu/.ssh/authorized_keys
+    dest: /home/devops/.ssh/authorized_keys
+    owner: devops
+    group: devops
+    mode: '0600'
+
+- name: Disable Password Authentication
+  become: true
+  lineinfile:
+    dest: /etc/ssh/sshd_config
+    regexp: "^PasswordAuthentication"
+    line: "PasswordAuthentication no"
+    state: present
+    backup: yes
+  notify:
+    - restart ssh
+
+- name: Disable Root Login
+  become: true
+  lineinfile:
+    dest: /etc/ssh/sshd_config
+    regexp: "^PermitRootLogin"
+    line: "PermitRootLogin no"
+    state: present
+    backup: yes
+  notify:
+    - restart ssh
