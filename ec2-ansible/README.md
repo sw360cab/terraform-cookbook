@@ -48,7 +48,7 @@ terraform apply -auto-approve
 | Name | Description | Type | Default | Required |
 | --- | --- | --- | --- | :---: |
 | `ec2_name` | Name of the EC2 instance. | `string` | — | yes |
-| `key_pair` | SSH key pair name, **without** the `.pem` extension. | `string` | `"gnodev"` | no |
+| `key_pair` | SSH key pair name, **without** the `.pem` extension. | `string` | - | no |
 | `region` | AWS region where resources are provisioned. | `string` | `"eu-west-1"` | no |
 | `ami` | Instance AMI. | `string` | `ami-03cc8375791cb8bcf` (Ubuntu 24.04) | no |
 | `instance_type` | EC2 instance type. | `string` | `"t3.small"` | no |

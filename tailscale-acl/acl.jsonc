@@ -1,0 +1,152 @@
+// Example/default ACLs for unrestricted connections.
+{
+	"groups": {
+		// Admins
+		"group:net-admins": [
+			"admin@example.com"
+		],
+
+		// DevOps
+		"group:core-devops": [
+			"core.devops@example.com"
+		],
+
+		"group:devx-devops": [
+			"devx.devops@example.com"
+		],
+
+		// Devs
+		"group:core-devs": [
+			"core.dev0@example.com",
+			"core.dev1@example.com",
+			"core.dev2@example.com"
+		]
+	},
+	// Define the tags which can be applied to devices and by which users.
+	"tagOwners": {
+		"tag:machine": [
+			"autogroup:admin",
+			"group:core-devops"
+		],
+		"tag:device-core": [
+			"autogroup:admin",
+			"group:core-devops"
+		],
+		"tag:device-staging": [
+			"autogroup:admin",
+			"group:core-devops"
+		],
+		"tag:k8s-operator": [
+			"group:devx-devops"
+		],
+		"tag:k8s": [
+			"tag:k8s-operator"
+		] 
+	},
+
+	// Define access control lists for users, groups, autogroups, tags,
+	// Tailscale IP addresses, and subnet ranges.
+	"acls": [
+		// Allow all connections.
+		{
+			"action": "accept",
+			"src":    ["*"],
+			"dst":    ["*:*"]
+		}
+	],
+
+	// Disabled at the moment
+	// "grants": [
+	// 	// Allow users access to their own devices
+  //   {
+  //     "src": ["autogroup:member"],
+  //     "dst": ["autogroup:self"],
+  //     "ip": ["*"]
+  //   },
+
+	// 	// Allow all user to accees device-staging resource
+	// 	{
+  //     "src": ["autogroup:member"],
+  //     "dst": ["tag:device-staging"],
+  //     "ip":  ["tcp:443", "tcp:80", "tcp:8080"]
+  //   }
+
+  // ],
+
+	// Define users and devices that can use Tailscale SSH.	
+	"ssh": [
+		// ACTION
+    // accept: accepts connections from users already authenticated in the tailnet.
+    // check: requires users to periodically reauthenticate according to the checkPeriod.
+		
+		// Allow nt-devops group to gain access with any user on servers having tags: ['machine']
+		{
+			"action": "accept",
+			"src":    ["group:core-devops"],
+			"dst":    ["tag:machine"],
+			"users":  ["autogroup:nonroot"]
+		},
+
+		// Allow core devops and devs to access servers having tags: ['device-core', 'device-staging']
+		{
+			"action": "check",
+			"src":    ["group:core-devops","group:core-devs"],
+			"dst":    ["tag:device-core", "tag:device-staging"],
+			"users":  ["devops"]
+		},
+
+		// FALLBACK
+		// Allow all users to SSH into their own devices in check mode.
+		{
+			"action": "check",
+			"src":    ["autogroup:member"],
+			"dst":    ["autogroup:self"],
+			"users":  ["autogroup:nonroot", "root"]
+		}
+	],
+
+	// Test access rules every time they're saved.
+	"sshTests": [
+		{
+			"src":    "group:core-devops",
+			"dst":    ["tag:machine"],
+			"accept": ["ubuntu"],
+			"deny":   ["root"]
+		},
+		{
+			"src":   "group:core-devs",
+			"dst":   ["tag:device-core"],
+			"check": ["devops"],
+			"deny":  ["root"]
+		},
+		{
+			"src":   "group:devx-devs",
+			"dst":   ["tag:device-core"],
+			"deny":  ["devops"]
+		}
+	]
+
+	// Define postures that will be applied to all rules without any specific
+	// srcPosture definition.
+	// "defaultSrcPosture": [
+	//      "posture:anyMac",
+	// ],
+
+	// Define device posture rules requiring devices to meet
+	// certain criteria to access parts of your system.
+	// "postures": {
+	//      // Require devices running macOS, a stable Tailscale
+	//      // version and auto update enabled for Tailscale.
+	// 	"posture:autoUpdateMac": [
+	// 	    "node:os == 'macos'",
+	// 	    "node:tsReleaseTrack == 'stable'",
+	// 	    "node:tsAutoUpdate",
+	// 	],
+	//      // Require devices running macOS and a stable
+	//      // Tailscale version.
+	// 	"posture:anyMac": [
+	// 	    "node:os == 'macos'",
+	// 	    "node:tsReleaseTrack == 'stable'",
+	// 	],
+	// },
+}

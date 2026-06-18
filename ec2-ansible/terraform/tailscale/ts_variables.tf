@@ -4,7 +4,7 @@ variable "tailscale_tailnet" {
 
 variable "tailscale_api_key" {
   type        = string
-  description = "Api Key in Target Tailscale"
+  description = "Api Key in Target Tailscale account"
   sensitive = true
 }
 
