@@ -27,7 +27,7 @@ module "ec2_instance" {
 
   tags = {
     Name    = var.ec2_name
-    Project = "gno.core"
+    Project = "terraform-cookbook"
   }
 
   enable_volume_tags = true
